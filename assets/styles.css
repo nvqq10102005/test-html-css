@@ -38,6 +38,7 @@ a{
 .semibold { font-weight: 700; }
 .italic { font-style: italic; }
 .relative { position: relative; }
+.absolute { position: absolute; }
 
 
 /* This is Header */
@@ -52,17 +53,96 @@ a{
     padding: 0px 25px;
     margin: auto;
 }
-.dropdown-content {
-  display: none;
-  position: absolute;
-  background-color: #f9f9f9;
-  min-width: 130px;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-  padding: 12px 16px;
-  margin-top: 30px;
+/* ==== Sửa lại CSS cho .dropdown ==== */
+
+.dropdown {
+    position: relative; /* Đã có class 'relative' trong HTML */
+    cursor: pointer;
+    display: flex; /* Thêm cái này để căn chỉnh chữ và icon */
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
 }
+
+/* Icon mũi tên */
+.dropdown > i {
+    transition: transform 0.3s ease;
+}
+
+/* Xoay mũi tên 180 độ khi hover */
+.dropdown:hover > i {
+    transform: rotate(90deg); 
+}
+
+/* Gạch chân khi hover (Cái này bạn đã có)
+   Tôi điều chỉnh lại 'bottom' và 'height' cho giống ảnh
+*/
+.dropdown::after {
+    content: '';
+    position: absolute;
+    /* 'bottom: -28px' sẽ đẩy gạch chân xuống dưới 
+      (tính từ cạnh dưới của chữ "Khám Phá Ngay")
+      Bạn cần điều chỉnh số này cho vừa với chiều cao header (80px)
+    */
+    bottom: -28px; 
+    left: 0;
+    width: 100%; /* Cho gạch chân rộng bằng chữ */
+    height: 4px; /* Gạch chân dày hơn cho giống ảnh */
+    background-color: #000;
+    opacity: 0; /* Ẩn ban đầu */
+    transition: opacity 0.3s ease;
+}
+
+.dropdown:hover::after {
+    opacity: 1; /* Hiện gạch chân khi hover */
+}
+
+
+/* ==== CSS MỚI VÀ SỬA ĐỔI CHO DROPDOWN CONTENT ==== */
+
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%; 
+
+    /* 4. Căn giữa menu dropdown */
+    left: 50%;
+    transform: translateX(-50%);
+
+    background-color: #fff;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+    padding: 16px;
+    z-index: 10;
+}
+
+
 .dropdown:hover .dropdown-content {
-  display: block;
+    display: block;
+}
+
+.dropdown-item {
+    display: block;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    white-space: nowrap; 
+}
+
+.dropdown-item:hover {
+    background-color: #d4cbcb;
+}
+
+
+
+.nav-menu{
+    display: flex;
+    align-items: center;
+    gap: 30px;
 }
 
 .header_navigation{
@@ -92,8 +172,17 @@ a{
     font-weight: bold; 
     color: #000;
     cursor: pointer;
+    padding: 8px;
+}
+.header_search {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
+.menu-btn {
+    display: none;
+}
 /*This is Banner */
 
 .banner{ 
@@ -471,7 +560,7 @@ a{
     transition: all 0.3s ease;
     max-width: 280px; 
     text-align: center;
-    margin-top: 160px;
+    margin-top: 80px;
 }
 
 /* This is Brand */
@@ -495,13 +584,13 @@ a{
     flex-wrap: wrap; 
     justify-content: center;
     gap: 24px;
-    width: 40%;
-    max-width: 1100px;
+    width: 80%;
+    max-width: 1200px;
     margin: auto;
 }
 
 .brand-item {
-    flex-basis: 30%; 
+    flex-basis: 24%; 
     background-color: #fff;
     border-radius: 16px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -509,7 +598,6 @@ a{
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 160px;
     transition: all 0.3s ease;
 }
 
@@ -520,7 +608,7 @@ a{
 
 .brand-item img {
     max-width: 100%;
-    max-height: 170px;
+    max-height:160px;
     height: auto;
 }
 
@@ -668,6 +756,258 @@ a{
     text-align: right;
 }
 
-@media screen and (max-width: 1200px) {
+
+/* modal */
+.search-modal-overlay {
+    display: none; 
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Nền đen mờ 60% */
+    z-index: 1000; /* Luôn nằm trên cùng */
     
+    /* Dùng flex để căn giữa nội dung (cái hộp trắng) */
+    justify-content: center; 
+    align-items: flex-start;
+    padding-top: 10vh;
+}
+
+.search-modal-overlay.active {
+    display: flex; 
+}
+
+.search-modal-content {
+    background-color: #fff;
+    width: 90%;
+    max-width: 800px; 
+    padding: 40px 80px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.search-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.search-modal-title {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.search-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px; 
+    cursor: pointer;
+    color: #888;
+}
+.search-modal-close:hover {
+    color: #000;
+}
+
+.search-form-container {
+    position: relative;
+}
+
+.search-form-container input {
+    width: 100%;
+    height: 56px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 50px;
+    padding: 0 60px 0 24px; 
+    box-sizing: border-box; 
+}
+
+
+.search-input-icon {
+    position: absolute; 
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #555;
+}
+/* mobile modal */
+
+
+.mobile-menu-overlay {
+    display: none; /* Ẩn mặc định */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #fff; /* Nền trắng */
+    z-index: 1000; /* Nằm trên cùng */
+    padding: 20px 24px;
+    box-sizing: border-box; 
+    overflow-y: auto; 
+}
+
+/* Lớp .active để kích hoạt modal bằng JS */
+.mobile-menu-overlay.active {
+    display: block; 
+}
+
+.mobile-menu-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+/* Header: Nút X */
+.mobile-menu-header {
+    display: flex;
+    justify-content: flex-end; /* Đẩy nút X sang phải */
+}
+
+.mobile-menu-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #333;
+}
+
+/* Search Bar (Giống ảnh) */
+.mobile-menu-search {
+    position: relative;
+    margin-top: 16px;
+}
+
+.mobile-menu-search input {
+    width: 100%;
+    height: 50px; /* Chiều cao ô search */
+    font-size: 16px;
+    color: #000;
+    border: 2px solid #000; /* Viền đen */
+    border-radius: 50px; /* Bo tròn */
+    padding-left: 20px;
+    padding-right: 50px; /* Chừa chỗ cho icon */
+    box-sizing: border-box;
+}
+
+.mobile-menu-search input:focus {
+    outline: none;
+}
+
+.mobile-menu-search .ti-search {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Navigation */
+.mobile-menu-nav {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Khoảng cách giữa các mục cha */
+}
+
+/* Style cho link đơn (Thương Hiệu) */
+.mobile-menu-link-single {
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #000;
+    padding: 8px 0;
+}
+
+/* Style cho mục có menu con */
+.mobile-nav-item {
+    border-bottom: 1px solid #eee; /* Ngăn cách mờ */
+    padding-bottom: 16px;
+}
+
+.mobile-nav-trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    border: none;
+    font-size: 24px;
+    font-weight: 700;
+    color: #000;
+    padding: 8px 0; /* Đồng bộ padding */
+    cursor: pointer;
+    text-align: left;
+}
+
+.mobile-nav-trigger i {
+    font-size: 16px;
+    font-weight: bold;
+    transition: transform 0.3s ease; /* Hiệu ứng xoay mũi tên */
+}
+
+/* Menu con (Ẩn mặc định) */
+.mobile-nav-submenu {
+    display: none;
+    padding-left: 20px; /* Thụt lề vào */
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Khoảng cách các link con */
+}
+
+.mobile-submenu-link {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    text-decoration: none;
+}
+
+/* ==== Logic Accordion bằng CSS ==== */
+/* Khi .mobile-nav-item có class .active,
+   hiển thị .mobile-nav-submenu bên trong nó */
+.mobile-nav-item.active .mobile-nav-submenu {
+    display: flex;
+}
+
+/* Xoay mũi tên khi .active */
+.mobile-nav-item.active .mobile-nav-trigger i {
+    transform: rotate(180deg);
+}
+
+
+/* Footer (Nút) */
+.mobile-menu-footer {
+    margin-top: auto; /* Đẩy xuống dưới cùng */
+    padding: 40px 0 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.btn-login-mobile {
+    background-color: #fff;
+    color: #000;
+    border: 2px solid #000;
+    padding: 12px 18px;
+    border-radius: 50px; 
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+.btn-login-mobile:hover {
+    background-color: #f1f1f1;
+}
+
+.mobile-menu-footer .btn-register {
+    width: 100%;
 }

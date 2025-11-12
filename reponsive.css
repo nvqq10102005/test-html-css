@@ -1,0 +1,334 @@
+@media only screen and (max-width:1200px) {
+    .main-header{
+        padding: 8px 16px;
+        height: 60px;
+    }
+  .nav-menu {
+    display: none;
+  }
+  .search-btn{
+    display:none;
+  }
+  .menu-btn{
+    display:block;
+    padding: 8px;
+    cursor: pointer;
+  }
+  .header_search .btn-register {
+        padding: 8px 14px; 
+        font-size: 12px;
+    }
+    .main-header {
+        padding: 0 15px;
+    }
+    .logo img {
+        width: 120px; 
+    }
+
+    .slider {
+        width: 70%;
+        min-height: 680px;
+        margin-top: 24px; 
+        padding: 0 30px; 
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.1)),  
+                      url('./assets/img/nutri-mobile.webp'); 
+        background-size: cover; 
+        background-position: center; 
+        background-repeat: no-repeat;
+        
+        flex-direction: column;
+        justify-content: start;
+        align-items: center;
+    }
+
+    .slider-content {
+        position: static; 
+        text-align: center;
+        left: unset; 
+        padding: 0; 
+        max-width: 90%;
+    }
+
+    .slider-title {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    .slider-subtitle {
+        font-size: 14px; 
+        margin-bottom: 24px;
+    }
+
+    .slider-btn {
+        width: 200px; 
+        padding: 10px 18px; 
+        font-size: 12px;
+    }
+
+    /* ==== Search Modal ==== */
+    .search-modal-content {
+        width: 95%; 
+        padding: 20px; 
+        padding-top: 10vh;
+    }
+    .search-modal-title {
+        font-size: 20px;
+    }
+    .search-modal-close {
+        font-size: 20px;
+    }
+    .search-form-container input {
+        height: 48px; /* Chiều cao input nhỏ hơn */
+        font-size: 14px;
+        padding: 0 50px 0 20px;
+    }
+    .search-input-icon {
+        right: 18px;
+        font-size: 18px;
+    }
+
+    /* ==== Service Page ==== */
+    .service-card {
+        flex-direction: column; 
+        align-items: center;
+        gap: 24px;
+        padding: 24px 15px;
+    }
+    .card {
+        flex-basis: 90%; 
+        max-width: 90%; 
+    }
+    .card-content {
+        padding: 24px;
+    }
+    .card-title {
+        font-size: 16px;
+    }
+    .card-text {
+        font-size: 13px;
+    }
+    .card-link {
+        font-size: 13px;
+    }
+    .service-title {
+        font-size: 20px;
+    }
+
+    /* ==== Experience Section ==== */
+    .experience-content {
+        flex-direction: column-reverse;
+        max-width: 90%;
+        margin-top: 60px; /* Giảm margin top */
+    }
+    .experience-image {
+        width: 90%; 
+        min-height: 250px;
+        margin-left: 0;   
+    }
+    .experience-card {
+        flex-basis: 90%;
+        margin: -40px 0 0 0;
+        padding: 30px;
+        height: auto;
+        bottom: unset; 
+    }
+    .experience-link {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    .experience-text {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+    .experience-btn {
+        max-width: 100%; 
+        margin-top: 20px; 
+        font-size: 13px;
+    }
+
+    /* ==== Journey Section ==== */
+    .journey-content {
+        flex-direction: column-reverse; 
+        max-width: 90%;
+        margin-top: 60px;
+    }
+    .journey-image {
+        position: static; /* Bỏ định vị tuyệt đối */
+        width: 90%;
+        min-height: 250px;
+        right: unset;
+        margin-left: 0;
+        margin-bottom: -80px; /* Kéo card lên sát ảnh */
+    }
+    .journey-card {
+        position: static;
+        flex-basis: 90%;
+        margin: 0;
+        padding: 30px;
+        height: auto;
+        bottom: unset;
+    }
+    .journey-link {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    .journey-text {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+    .journey-btn {
+        max-width: 100%;
+        margin-top: 20px;
+        font-size: 13px;
+    }
+
+    /* ==== Community Section ==== */
+    .community-content {
+        flex-direction: column-reverse; 
+        max-width: 90%;
+        margin: 0 auto;
+    }
+    .community-image {
+        position: static;
+        width: 90%;
+        min-height: 250px;
+        left: unset;
+        margin-left: 0;
+        margin-bottom: -80px;
+    }
+    .community-card {
+        position: static;
+        flex-basis: 90%;
+        margin: 0;
+        padding: 30px;
+        height: auto;
+    }
+    .community-link {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    .community-text {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+    .community-btn {
+        max-width: 100%;
+        margin-top: 20px;
+        font-size: 13px;
+    }
+        
+        /* ==== Brand Section (Sửa cho 2 cột) ==== */
+    .brand-title {
+        font-size: 20px;
+        margin: 40px 0;
+    }
+        
+    .brand-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 16px;
+    }
+        
+    .brand-item {
+        min-width: 250px;
+        
+        min-height: 250px;
+        padding: 15px;
+    }
+        
+        .brand-item img {
+          height: 100%;
+          object-fit: contain;
+          width: 100%;
+        }
+        
+        .brand-btn-all {
+          width: 90%;
+          font-size: 13px;
+          padding: 8px 15px;
+        }
+    /* ==== Footer ==== */
+    .footer-container {
+        width: 90%;
+        padding: 0 15px;
+    }
+    .footer-top {
+        gap: 20px;
+        align-items: flex-start; 
+    }
+    .footer-location-btn {
+        width: 20%; 
+        justify-content: center; 
+    }
+    .footer-links {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .footer-links-group {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .footer-column h4 {
+        font-size: 10px;
+    }
+    .footer-column a {
+        font-size: 14px; 
+    }
+    .footer-social {
+        justify-content: center; 
+        margin-top: 20px;
+    }
+    .footer-copyright {
+        text-align: center; 
+        font-size: 11px;
+    }
+
+
+}
+
+@media only screen and (max-width:500px) {
+     .container {
+    width: 100%;
+    padding: 0 10px;
+    margin: auto;
+  }
+
+  .slider {
+    width: 100%;
+    min-height: 400px;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .slider-title {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .slider-subtitle {
+    font-size: 12px;
+  }
+
+  .slider-btn {
+    width: 150px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .brand-item {
+    max-width: 50%;
+    min-height: 40px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-direction: column;
+  }
+}
